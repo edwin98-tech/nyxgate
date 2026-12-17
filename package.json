@@ -1,0 +1,35 @@
+{
+  "name": "sonargate-night-crew",
+  "version": "1.0.0",
+  "description": "Autonomous 4-agent Omega night shift crew built with Tirion and gated on SonarQube Cloud",
+  "main": "dist/src/cli.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc && node --test dist/tests/*.test.js",
+    "start": "node dist/src/cli.js",
+    "report": "node dist/src/cli.js report",
+    "demo:crash": "node dist/src/cli.js demo-crash"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edwin98-tech/sonargate-night-crew.git"
+  },
+  "keywords": [],
+  "author": "edwin98-tech",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/edwin98-tech/sonargate-night-crew/issues"
+  },
+  "homepage": "https://github.com/edwin98-tech/sonargate-night-crew#readme",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0",
+    "@future-agi/omega-memory": "^1.5.0",
+    "@future-agi/omega-sdk": "^1.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
