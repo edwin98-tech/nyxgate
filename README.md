@@ -1,4 +1,4 @@
-# SonarGate Night Crew
+# NyxGate
 
 > Autonomous 4-agent **Omega** night-shift engineering crew built with **Tirion** and gated on **SonarQube Cloud**.  
 > Built for the [WeMakeDevs Night Shift Hackathon](https://www.wemakedevs.org/hackathons/nightshift) (Dec 17–23, 2026).
@@ -7,7 +7,7 @@
 
 ## What It Does
 
-SonarGate Night Crew maintains a real target repository overnight—[`edwin98-tech/express-generator-typescript`](https://github.com/edwin98-tech/express-generator-typescript) (MIT fork)—without human intervention:
+NyxGate maintains a real target repository overnight—[`edwin98-tech/express-generator-typescript`](https://github.com/edwin98-tech/express-generator-typescript) (MIT fork)—without human intervention:
 
 1. **Scout (`scout`)** — Queries the SonarCloud API for open bugs and code smells, **holds all vulnerabilities and security hotspots as `needs_human`** (never auto-patched unattended), and inventories untested root CLI files and uncovered branches so the 6+ hour shift always has real work.
 2. **Fixer (`fixer`)** — Checks out an isolated branch (`nightshift/<task-id>`), persists `TIRION_RUNNING` atomically to disk, and delegates code fixes & unit tests to **Tirion** (`tirion --prompt`) running locally via **Ollama** (`qwen3.5:4b-q8_0`, 16k context, zero rate limits).

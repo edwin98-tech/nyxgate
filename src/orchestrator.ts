@@ -112,7 +112,7 @@ export async function runShift(
 	logger.log(
 		"INFO",
 		"orchestrator",
-		`Starting SonarGate Night Crew shift for ${(opts.maxHours ?? config.shiftHours).toFixed(2)}h on ${config.targetRepo}`
+		`Starting NyxGate shift for ${(opts.maxHours ?? config.shiftHours).toFixed(2)}h on ${config.targetRepo}`
 	);
 
 	try {

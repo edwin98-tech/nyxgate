@@ -1,4 +1,4 @@
-# SonarGate Night Crew — Morning Report
+# NyxGate — Morning Report
 
 **Target Repo:** `edwin98-tech/express-generator-typescript`
 **Generated:** 2026-12-18T10:44:28.332Z (2026-12-18)

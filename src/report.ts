@@ -66,7 +66,7 @@ export function buildMorningReportMarkdown(
 	}
 
 	const raw = [
-		`# SonarGate Night Crew — Morning Report`,
+		`# NyxGate — Morning Report`,
 		``,
 		`**Target Repo:** \`${targetRepo}\``,
 		`**Generated:** ${now.toISOString()} (${dateStr})`,
@@ -95,7 +95,7 @@ export function buildMorningReportMarkdown(
 
 export function buildMorningReportHtml(
 	markdown: string,
-	title = "SonarGate Night Crew — Morning Report"
+	title = "NyxGate — Morning Report"
 ): string {
 	const escaped = escapeHtml(markdown);
 	const safeTitle = escapeHtml(title);

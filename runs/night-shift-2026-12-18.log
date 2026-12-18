@@ -161,3 +161,6 @@ const agent: TestAgent
 [2026-12-18T10:44:28.331Z] [INFO] [orchestrator] Morning summary: We completed 41 patrols and held 6 heldSecurity, with 4 units prReady.
 However, 8 needsHuman tasks remain and zero recoveries were recorded.
 [2026-12-18T10:44:28.333Z] [INFO] [briefer] Morning Report written to runs\morning-report-2026-12-18.md and runs\morning-report-2026-12-18.html (webhook=false).
+[2026-12-18T11:37:00.137Z] [INFO] [demo-crash] Saved checkpoint to state\demo-crash\shift-state.json with 1 PR_READY and 1 TIRION_RUNNING task.
+[2026-12-18T11:37:00.442Z] [RECOVERY] [demo-crash] Simulated pull-the-plug SIGKILL on worker PID 26924 mid-TIRION_RUNNING.
+[2026-12-18T11:37:00.450Z] [RECOVERY] [demo-crash] Resumed after kill: demo-midflight-task reset TIRION_RUNNING -> BRANCHED; skipped 1 completed PR_READY task(s).

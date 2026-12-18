@@ -360,7 +360,7 @@ export async function runMorningBrieferWorkflow(
 				kind: "episodic",
 				content: fallback,
 				scope: "workspace",
-				workspaceId: "sonargate-night-crew",
+				workspaceId: "nyxgate",
 				tags: ["morning-report", `patrols:${state.patrolCount}`],
 				importance: 0.8,
 			});

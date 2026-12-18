@@ -1,9 +1,9 @@
-# GEMINI.md — SonarGate Night Crew (WeMakeDevs Night Shift Hackathon)
+# GEMINI.md — NyxGate (WeMakeDevs Night Shift Hackathon)
 
 ## Project Overview
 - **Hackathon:** [WeMakeDevs Night Shift](https://www.wemakedevs.org/hackathons/nightshift) (Dec 17, 12:01 AM IST – Dec 23, 11:59 PM IST, 2026)
-- **Project Name:** SonarGate Night Crew
-- **Project Repo (Public):** `https://github.com/edwin98-tech/sonargate-night-crew` (local workspace: `c:\NIGHT_SHIFT`, MIT License)
+- **Project Name:** NyxGate
+- **Project Repo (Public):** `https://github.com/edwin98-tech/nyxgate` (local workspace: `c:\NIGHT_SHIFT`, MIT License)
 - **Target Repo Maintained Overnight (Public Fork):** `https://github.com/edwin98-tech/express-generator-typescript` (cloned locally at `.targets/express-generator-typescript`, gitignored)
 - **Owner / GitHub Account:** `edwin98-tech` (autonomous execution mode requested while user takes 3 exams)
 
@@ -21,7 +21,7 @@
 4. **Pull-the-Plug Test:**
    - Mid-job kill (`SIGINT`/`SIGTERM`/terminal close) + restart must resume from the last saved checkpoint without repeating completed steps. Judges test this on finalists.
 5. **Submission Deliverables (Due Wed, Dec 23, 11:59 PM IST):**
-   - Public GitHub repo link (`edwin98-tech/sonargate-night-crew`)
+   - Public GitHub repo link (`edwin98-tech/nyxgate`)
    - SonarQube Cloud project link (green quality gate on `main`)
    - 6+ hour unattended run log in `runs/`
    - Demo video (≤ 3 minutes) showing Tirion building the project, Omega agents running, the live pull-the-plug test, and the Morning Report
@@ -68,7 +68,7 @@
 
 ---
 
-## Architecture: SonarGate Night Crew (4-Agent Omega Pipeline)
+## Architecture: NyxGate (4-Agent Omega Pipeline)
 1. **Scout (`scout`):** Queries SonarCloud API for open bugs/code smells, flags vulnerabilities/hotspots as `needs_human`, inventories untested root CLI files & uncovered template branches, and maintains a persisted work queue + 15-min patrol ticks for 6+ hour continuity.
 2. **Fixer (`fixer`):** Creates branch `nightshift/<task-id>`, invokes `tirion --prompt --cd ... --timeout ... --prompt-permission-mode allow-and-record --result-file ...` (with Ollama `qwen2.5-coder:7b`), bounded to 2 retries.
 3. **Gatekeeper (`gatekeeper`):** Runs local tests/lint/typecheck, opens a Draft PR on GitHub, polls SonarCloud PR Quality Gate, promotes PR to Ready-for-Review if green, or auto-closes + resets branch (`git reset --hard`) and marks `needs_human` if red.
@@ -89,12 +89,12 @@
 - [x] `Node.js v24.14.0`, `npm 11.9.0`, `@future-agi/omega` CLI installed globally
 - [x] `tirion 0.5.0.983` installed & CLI headless flags verified
 - [x] `gh` authenticated as `edwin98-tech`
-- [x] Public repo `edwin98-tech/sonargate-night-crew` created & pushed (`LICENSE`, `.gitignore`, `.env.example`)
+- [x] Public repo `edwin98-tech/nyxgate` created & pushed (`LICENSE`, `.gitignore`, `.env.example`)
 - [x] Target repo `edwin98-tech/express-generator-typescript` forked, cloned to `.targets/express-generator-typescript`, tested (`23/23` pass), and connected to SonarCloud
 - [x] `.env` created with `SONAR_TOKEN` and `SONAR_ORG=edwin98-tech`
 - [x] Finish pulling `qwen2.5-coder:7b` in Ollama (`ollama pull qwen2.5-coder:7b`)
 - [x] Configure Tirion & Omega to use local Ollama `qwen2.5-coder:7b` and test `tirion --prompt` headlessly
-- [x] Connect `edwin98-tech/sonargate-night-crew` to SonarCloud (`edwin98-tech_sonargate-night-crew` verified active)
+- [x] Connect `edwin98-tech/nyxgate` to SonarCloud (`edwin98-tech_sonargate-night-crew` verified active)
 - [x] Build the 4-agent Omega project **using Tirion** in `c:\NIGHT_SHIFT` (`npm test` 8/8 passing)
 - [x] Verify pull-the-plug crash recovery (`npm run demo:crash` verified) & push `main` for SonarCloud quality gate check
 - [x] Execute 6+ hour unattended night shift (`6h 15m`, 41 patrols, 4 `PR_READY`, 6 `SONAR_SECURITY_HELD`, 8 `NEEDS_HUMAN`) & generate `runs/` log + Morning Report
