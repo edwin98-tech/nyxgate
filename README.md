@@ -71,7 +71,19 @@ Run 2 intentionally re-queued the `8` non-security `NEEDS_HUMAN` tasks from Run 
 | **Run 1** | `qwen3.5:4b-q8_0` | `6h 15m` (Patrols #1–#41) | `4 PR_READY`, `6 SONAR_SECURITY_HELD`, `8 NEEDS_HUMAN` (`6` empty-diff, `2` `Tirion exited 1`) | [`night-shift-2026-12-18-qwen3.5-4b.log`](runs/night-shift-2026-12-18-qwen3.5-4b.log), [`morning-report-2026-12-18-qwen3.5-4b.md`](runs/morning-report-2026-12-18-qwen3.5-4b.md) |
 | **Run 2** | `qwen2.5-coder:7b` | `6h 12m` (Patrols #42–#74) | Resumed from state (skipped all `4 PR_READY` & `6` held items; zero repeated finished work); benchmarked the `8` re-queued tasks (`0` new PRs, all `8` safely refused empty diffs) | [`night-shift-2026-12-18.log`](runs/night-shift-2026-12-18.log), [`morning-report-2026-12-18.md`](runs/morning-report-2026-12-18.md) |
 
-- **SonarCloud Quality Gate (`nyxgate` `main`):** [SonarCloud Dashboard](https://sonarcloud.io/dashboard?id=edwin98-tech_sonargate-night-crew) — `OK` (`0` open issues, `80.6%` coverage, `0.0%` duplications). Target PRs #1–#4 are promoted only when SonarCloud PR Quality Gate returns `OK`; failed PRs are auto-closed and their branches deleted.
+- **SonarCloud Quality Gate (`nyxgate` `main`):** [SonarCloud Dashboard](https://sonarcloud.io/dashboard?id=edwin98-tech_sonargate-night-crew) — `OK` (`0` open issues, `80.6%` coverage, `0.0%` duplications).
+- **Pre-Merge SonarCloud PR Gate Proof (`edwin98-tech/express-generator-typescript`):** Gatekeeper opened each PR as Draft, polled SonarCloud PR Quality Gate, and promoted only on `OK` (failed PRs are auto-closed and branches deleted):
+```text
+[2026-12-18T04:30:31.900Z] [INFO] [gatekeeper] Opened Draft PR #1 (https://github.com/edwin98-tech/express-generator-typescript/pull/1) for sonar-AaKE4mxRi-HSfLpbiFUg
+[2026-12-18T04:30:55.550Z] [INFO] [gatekeeper] PR #1 promoted to Ready for Review (OK).
+[2026-12-18T04:35:20.131Z] [INFO] [gatekeeper] Opened Draft PR #2 (https://github.com/edwin98-tech/express-generator-typescript/pull/2) for sonar-AaKE4mvMi-HSfLpbiFUX
+[2026-12-18T04:35:54.392Z] [INFO] [gatekeeper] PR #2 promoted to Ready for Review (OK).
+[2026-12-18T04:37:19.759Z] [INFO] [gatekeeper] Opened Draft PR #3 (https://github.com/edwin98-tech/express-generator-typescript/pull/3) for sonar-AaKE4mw8i-HSfLpbiFUZ
+[2026-12-18T04:37:42.686Z] [INFO] [gatekeeper] PR #3 promoted to Ready for Review (OK).
+[2026-12-18T04:43:58.918Z] [INFO] [gatekeeper] Opened Draft PR #4 (https://github.com/edwin98-tech/express-generator-typescript/pull/4) for cov-scripts-oninit
+[2026-12-18T04:44:32.405Z] [INFO] [gatekeeper] PR #4 promoted to Ready for Review (OK).
+```
+All four PRs (#1–#4) are now merged into `express-generator-typescript` `main` (Quality Gate `OK`, `0` Code Smells, `23/23` template tests passing).
 
 ---
 
