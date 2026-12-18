@@ -1,10 +1,11 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { loadConfig, parseDotEnv } from "../src/config.js";
-import { redactSecrets } from "../src/logger.js";
+import { ShiftLogger, redactSecrets } from "../src/logger.js";
 import {
 	createInitialState,
 	loadState,
@@ -13,17 +14,23 @@ import {
 	upsertTasks,
 	type ShiftTask,
 } from "../src/state.js";
-import { triageSonarIssues, type SonarIssue } from "../src/sonar.js";
-import { classifyTirionExit } from "../src/tirion-worker.js";
-import { selectNextTask } from "../src/orchestrator.js";
-import { buildMorningReportHtml, buildMorningReportMarkdown } from "../src/report.js";
+import { fetchOpenIssues, fetchPullRequestQualityGate, triageSonarIssues, type SonarIssue } from "../src/sonar.js";
+import { cleanDirtyWorkingTree, commitAndPushBranch, createTaskBranch, ensureCleanMain, runCmd } from "../src/git.js";
+import { classifyTirionExit, runTirionPrompt } from "../src/tirion-worker.js";
+import { runOnce, runPullThePlugDemo, runShift, selectNextTask } from "../src/orchestrator.js";
+import { buildMorningReportHtml, buildMorningReportMarkdown, writeAndDeliverMorningReport } from "../src/report.js";
 import {
 	AgentWorkflowRunner,
 	OmegaRuntime,
 	ToolRegistry,
+	buildCoverageTasks,
 	defineWorkflow,
 	inputStep,
 	outputStep,
+	runFixerAgent,
+	runGatekeeperAgent,
+	runMorningBrieferWorkflow,
+	runScoutAgent,
 	tool,
 	toolStep,
 	type AgentWorkflowCheckpoint,
@@ -228,5 +235,262 @@ describe("morning report & omega workflow checkpoint resume", () => {
 		assert.equal(resumedOut.status, "succeeded");
 		assert.equal(resumedOut.output, "step2-done");
 		assert.deepEqual(calls, ["step_one", "step_two", "step_two"]);
+	});
+});
+
+describe("ShiftLogger, Report Delivery & Sonar API", () => {
+	it("writes redacted logs and delivers Morning Report markdown + HTML + webhook", async () => {
+		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "nightshift-rep-"));
+		const runsDir = path.join(tmpDir, "runs");
+		const logger = new ShiftLogger(runsDir, ["tok-secret-1"]);
+		logger.log("INFO", "test", "Loaded SONAR_TOKEN=tok-secret-1 safely");
+		const logText = fs.readFileSync(logger.getLogFilePath(), "utf8");
+		assert.equal(logText.includes("tok-secret-1"), false);
+		assert.equal(logText.includes("[REDACTED]"), true);
+
+		const state = createInitialState();
+		state.recoveryEvents.push({
+			timestamp: new Date().toISOString(),
+			taskId: "t-rec",
+			fromStage: "TIRION_RUNNING",
+			toStage: "BRANCHED",
+			action: "recover_interrupted_task",
+		});
+
+		const origFetch = globalThis.fetch;
+		let webhookCalled = false;
+		globalThis.fetch = (async () => {
+			webhookCalled = true;
+			return new Response(JSON.stringify({ ok: true }), { status: 200 });
+		}) as typeof fetch;
+
+		try {
+			const res = await writeAndDeliverMorningReport({
+				state,
+				runsDir,
+				targetRepo: "edwin98-tech/express-generator-typescript",
+				logFilePath: logger.getLogFilePath(),
+				webhookUrl: "https://example.invalid/webhook",
+				extraSecrets: ["tok-secret-1"],
+			});
+			assert.equal(fs.existsSync(res.mdPath), true);
+			assert.equal(fs.existsSync(res.htmlPath), true);
+			assert.equal(res.webhookSent, true);
+			assert.equal(webhookCalled, true);
+		} finally {
+			globalThis.fetch = origFetch;
+			fs.rmSync(tmpDir, { recursive: true, force: true });
+		}
+	});
+
+	it("fetches SonarCloud open issues and PR quality gate status", async () => {
+		const origFetch = globalThis.fetch;
+		globalThis.fetch = (async (input: string | URL | Request) => {
+			const url = String(input);
+			if (url.includes("/api/issues/search")) {
+				return new Response(
+					JSON.stringify({
+						issues: [{ key: "k1", severity: "MAJOR", type: "BUG", component: "a.ts", message: "bug" }],
+					}),
+					{ status: 200 }
+				);
+			}
+			return new Response(
+				JSON.stringify({ projectStatus: { status: "OK", conditions: [] } }),
+				{ status: 200 }
+			);
+		}) as typeof fetch;
+
+		try {
+			const issues = await fetchOpenIssues("org_proj", "tok");
+			assert.equal(issues.length, 1);
+			assert.equal(issues[0].key, "k1");
+
+			const qg = await fetchPullRequestQualityGate("org_proj", 7, "tok");
+			assert.equal(qg.status, "OK");
+		} finally {
+			globalThis.fetch = origFetch;
+		}
+	});
+});
+
+describe("git helpers, coverage discovery, tirion worker & pull-the-plug demo", () => {
+	it("creates branches, cleans dirty working tree, and commits/pushes to bare remote", () => {
+		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "nightshift-git-"));
+		const bareDir = path.join(tmpDir, "remote.git");
+		const workDir = path.join(tmpDir, "work");
+		execFileSync("git", ["init", "--bare", bareDir]);
+		execFileSync("git", ["clone", bareDir, workDir]);
+		execFileSync("git", ["config", "user.name", "test"], { cwd: workDir });
+		execFileSync("git", ["config", "user.email", "test@example.com"], { cwd: workDir });
+		fs.writeFileSync(path.join(workDir, "README.md"), "# hi\n");
+		execFileSync("git", ["add", "."], { cwd: workDir });
+		execFileSync("git", ["commit", "-m", "init"], { cwd: workDir });
+		execFileSync("git", ["branch", "-M", "main"], { cwd: workDir });
+		execFileSync("git", ["push", "-u", "origin", "main"], { cwd: workDir });
+
+		ensureCleanMain(workDir);
+		createTaskBranch(workDir, "nightshift/test-1");
+		fs.writeFileSync(path.join(workDir, "dirty.txt"), "temp");
+		cleanDirtyWorkingTree(workDir);
+		assert.equal(fs.existsSync(path.join(workDir, "dirty.txt")), false);
+
+		assert.equal(commitAndPushBranch(workDir, "nightshift/test-1", "empty"), false);
+		fs.writeFileSync(path.join(workDir, "fix.txt"), "fixed\n");
+		assert.equal(commitAndPushBranch(workDir, "nightshift/test-1", "chore: fix"), true);
+		const bad = runCmd("git", ["rev-parse", "--verify", "nonexistent-ref"], workDir);
+		assert.equal(bad.ok, false);
+
+		fs.rmSync(tmpDir, { recursive: true, force: true });
+	});
+
+	it("discovers coverage tasks and runs Scout + pull-the-plug demo", async () => {
+		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "nightshift-scout-"));
+		const targetDir = path.join(tmpDir, "target");
+		fs.mkdirSync(path.join(targetDir, "bin"), { recursive: true });
+		fs.writeFileSync(path.join(targetDir, "bin", "cli.js"), "console.log('hi');\n");
+
+		const cov = buildCoverageTasks(targetDir, new Date().toISOString());
+		assert.equal(cov.length, 1);
+		assert.equal(cov[0].id, "cov-bin-cli");
+
+		const cfg = loadConfig(tmpDir);
+		cfg.targetDir = targetDir;
+		cfg.stateFile = path.join(tmpDir, "state", "shift-state.json");
+		cfg.runsDir = path.join(tmpDir, "runs");
+		cfg.sonarToken = "";
+
+		const state = createInitialState();
+		const logger = new ShiftLogger(cfg.runsDir);
+		const scoutRes = await runScoutAgent(cfg, state, logger);
+		assert.equal(scoutRes.added, 1);
+
+		const demo = await runPullThePlugDemo(cfg, path.join(tmpDir, "demo"));
+		assert.equal(demo.recoveredCount, 1);
+		assert.equal(demo.skippedCompleted, 1);
+
+		fs.rmSync(tmpDir, { recursive: true, force: true });
+	});
+
+	it("spawns tirion-worker cleanly and captures exit codes", async () => {
+		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "nightshift-tw-"));
+		const okRes = await runTirionPrompt({
+			targetDir: tmpDir,
+			prompt: "test",
+			timeoutSec: 10,
+			tirionBin: process.execPath,
+			resultFile: path.join(tmpDir, "res", "out.json"),
+		});
+		// node exits 9 on unknown --cd flag, verifying spawn + exit classification without hanging
+		assert.equal(okRes.ok, false);
+		assert.equal(okRes.durationMs >= 0, true);
+		fs.rmSync(tmpDir, { recursive: true, force: true });
+	});
+
+	it("runs Omega Morning Briefer workflow, runOnce, and bounded runShift cleanly", async () => {
+		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "nightshift-orch-"));
+		const cfg = loadConfig(tmpDir);
+		cfg.targetDir = path.join(tmpDir, "empty-target");
+		fs.mkdirSync(cfg.targetDir, { recursive: true });
+		cfg.stateFile = path.join(tmpDir, "state", "shift-state.json");
+		cfg.runsDir = path.join(tmpDir, "runs");
+		cfg.sonarToken = "";
+		cfg.ollamaModel = "nonexistent-fast-fallback";
+
+		const state = createInitialState();
+		const logger = new ShiftLogger(cfg.runsDir);
+		const brief = await runMorningBrieferWorkflow(cfg, state, logger, path.join(tmpDir, "state"));
+		assert.equal(brief.includes("Shift summary:"), true);
+
+		const onceState = await runOnce(cfg);
+		assert.equal(onceState.patrolCount >= 1, true);
+
+		const shiftState = await runShift(cfg, { maxHours: 0.0001, maxTasks: 0, patrolIntervalMs: 10 });
+		assert.equal(shiftState.patrolCount >= 1, true);
+
+		fs.rmSync(tmpDir, { recursive: true, force: true });
+	});
+
+	it("exercises runFixerAgent and runGatekeeperAgent retry/failure paths on a temp git repo", async () => {
+		const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "nightshift-fg-"));
+		const bareDir = path.join(tmpDir, "remote.git");
+		const workDir = path.join(tmpDir, "work");
+		execFileSync("git", ["init", "--bare", bareDir]);
+		execFileSync("git", ["clone", bareDir, workDir]);
+		execFileSync("git", ["config", "user.name", "test"], { cwd: workDir });
+		execFileSync("git", ["config", "user.email", "test@example.com"], { cwd: workDir });
+		fs.mkdirSync(path.join(workDir, "lib", "template"), { recursive: true });
+		fs.writeFileSync(
+			path.join(workDir, "package.json"),
+			JSON.stringify({ name: "root", scripts: { test: "node -e \"process.exit(0)\"" } })
+		);
+		fs.writeFileSync(
+			path.join(workDir, "lib", "template", "package.json"),
+			JSON.stringify({
+				name: "tpl",
+				scripts: {
+					test: "node -e \"process.exit(0)\"",
+					lint: "node -e \"process.exit(0)\"",
+					typecheck: "node -e \"process.exit(0)\"",
+				},
+			})
+		);
+		fs.writeFileSync(path.join(workDir, "README.md"), "# target\n");
+		execFileSync("git", ["add", "."], { cwd: workDir });
+		execFileSync("git", ["commit", "-m", "init"], { cwd: workDir });
+		execFileSync("git", ["branch", "-M", "main"], { cwd: workDir });
+		execFileSync("git", ["push", "-u", "origin", "main"], { cwd: workDir });
+
+		const cfg = loadConfig(tmpDir);
+		cfg.targetDir = workDir;
+		cfg.stateFile = path.join(tmpDir, "state", "shift-state.json");
+		cfg.runsDir = path.join(tmpDir, "runs");
+		cfg.sonarToken = "";
+		cfg.maxRetries = 0;
+
+		const state = createInitialState();
+		const task: ShiftTask = {
+			id: "cov-test-1",
+			kind: "TEST_COVERAGE",
+			title: "Add unit test",
+			component: "lib/template/src/a.ts",
+			stage: "QUEUED",
+			branchName: "nightshift/cov-test-1",
+			retries: 0,
+			needsGitClean: true,
+			updatedAt: new Date().toISOString(),
+		};
+		state.tasks.push(task);
+
+		const logger = new ShiftLogger(cfg.runsDir);
+		const origPath = process.env.PATH ?? "";
+		// Temporarily point PATH away from tirion so runFixerAgent exercises retry->NEEDS_HUMAN cleanly
+		process.env.PATH = tmpDir;
+		try {
+			const fixed = await runFixerAgent(cfg, state, task, logger);
+			assert.equal(fixed, false);
+			assert.equal(task.stage, "NEEDS_HUMAN");
+		} finally {
+			process.env.PATH = origPath;
+		}
+
+		// Now test Gatekeeper when tests pass but no git diff was produced -> NEEDS_HUMAN
+		const task2: ShiftTask = {
+			id: "sonar-bug-2",
+			kind: "SONAR_BUG",
+			title: "Fix html bug",
+			component: "lib/template/src/views/users.html",
+			line: 10,
+			stage: "BRANCHED",
+			branchName: "nightshift/sonar-bug-2",
+			retries: 0,
+			updatedAt: new Date().toISOString(),
+		};
+		createTaskBranch(workDir, task2.branchName);
+		state.tasks.push(task2);
+		await runGatekeeperAgent(cfg, state, task2, logger);
+		assert.equal(task2.stage, "NEEDS_HUMAN");
+
+		fs.rmSync(tmpDir, { recursive: true, force: true });
 	});
 });

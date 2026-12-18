@@ -34,7 +34,11 @@ import { runTirionPrompt } from "./tirion-worker.js";
 import { saveStateAtomic, upsertTasks, type ShiftState, type ShiftTask } from "./state.js";
 
 function toBranchSlug(id: string): string {
-	const cleaned = id.replaceAll(/[^a-zA-Z0-9_-]+/g, "-").replaceAll(/^-+|-+$/g, "").toLowerCase();
+	const cleaned = id
+		.replaceAll(/[^a-zA-Z0-9_-]+/g, "-")
+		.replace(/^-+/, "")
+		.replace(/-+$/, "")
+		.toLowerCase();
 	return `nightshift/${cleaned.slice(0, 48)}`;
 }
 
@@ -346,16 +350,20 @@ export async function runMorningBrieferWorkflow(
 
 	try {
 		fs.mkdirSync(checkpointDir, { recursive: true });
-		const memoryStore = new FileMemoryStore(path.join(checkpointDir, "omega-memory.json"));
-		const record = createMemoryRecord({
-			kind: "episodic",
-			content: fallback,
-			scope: "workspace",
-			workspaceId: "sonargate-night-crew",
-			tags: ["morning-report", `patrols:${state.patrolCount}`],
-			importance: 0.8,
-		});
-		await memoryStore.put(record);
+		try {
+			const memoryStore = new FileMemoryStore(path.join(checkpointDir, "omega-memory.json"));
+			const record = createMemoryRecord({
+				kind: "episodic",
+				content: fallback,
+				scope: "workspace",
+				workspaceId: "sonargate-night-crew",
+				tags: ["morning-report", `patrols:${state.patrolCount}`],
+				importance: 0.8,
+			});
+			await memoryStore.put(record);
+		} catch {
+			// Windows non-admin shells may disallow symlink locks used by FileMemoryStore
+		}
 
 		const provider = createOllamaChatProvider({
 			model: config.ollamaModel,

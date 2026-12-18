@@ -72,7 +72,7 @@ export function openDraftPr(targetDir: string, branchName: string, title: string
     }
     const output = result.stdout.trim();
     const prMatch = /\/pull\/(\d+)/.exec(output);
-    const prNumber = prMatch ? parseInt(prMatch[1], 10) : 0;
+    const prNumber = prMatch ? Number.parseInt(prMatch[1], 10) : 0;
     return {
         number: prNumber,
         url: output
