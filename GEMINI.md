@@ -97,5 +97,5 @@
 - [x] Connect `edwin98-tech/sonargate-night-crew` to SonarCloud (`edwin98-tech_sonargate-night-crew` verified active)
 - [x] Build the 4-agent Omega project **using Tirion** in `c:\NIGHT_SHIFT` (`npm test` 8/8 passing)
 - [x] Verify pull-the-plug crash recovery (`npm run demo:crash` verified) & push `main` for SonarCloud quality gate check
-- [ ] Execute 6+ hour unattended night shift & generate `runs/` log + Morning Report
+- [x] Execute 6+ hour unattended night shift (`6h 15m`, 41 patrols, 4 `PR_READY`, 6 `SONAR_SECURITY_HELD`, 8 `NEEDS_HUMAN`) & generate `runs/` log + Morning Report
 - [ ] Prepare ≤ 3-min demo video script/recording & submission checklist

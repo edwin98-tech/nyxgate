@@ -6,5 +6,6 @@ dist/
 state/
 .scannerwork/
 coverage/
+runs/tirion-results/
 *.log
 !runs/*.log

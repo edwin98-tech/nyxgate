@@ -120,6 +120,35 @@ describe("crash-safe state machine", () => {
 		assert.equal(mid?.needsGitClean, true);
 
 		assert.equal(selectNextTask(reloaded)?.id, "t-tested");
+
+		// Verify downstream PR_DRAFTED and SONAR_CHECKED stages are preserved and prioritized
+		const tDrafted: ShiftTask = {
+			id: "t-drafted",
+			kind: "SONAR_BUG",
+			title: "PR drafted before crash",
+			component: "d.ts",
+			stage: "PR_DRAFTED",
+			branchName: "nightshift/t-drafted",
+			prNumber: 99,
+			retries: 0,
+			updatedAt: now,
+		};
+		const tSonar: ShiftTask = {
+			id: "t-sonar",
+			kind: "SONAR_BUG",
+			title: "Sonar checked before crash",
+			component: "e.ts",
+			stage: "SONAR_CHECKED",
+			branchName: "nightshift/t-sonar",
+			prNumber: 100,
+			retries: 0,
+			updatedAt: now,
+		};
+		reloaded.tasks.push(tDrafted, tSonar);
+		const downstreamRecovered = recoverInterruptedTasks(reloaded);
+		assert.equal(downstreamRecovered.length, 0);
+		assert.equal(selectNextTask(reloaded)?.id, "t-sonar");
+
 		fs.rmSync(tmpDir, { recursive: true, force: true });
 	});
 });
