@@ -34,7 +34,7 @@ QUEUED → BRANCHED → TIRION_RUNNING → TESTS_PASSED → PR_DRAFTED → SONAR
 
 ## Verified 6h 15m Night Shift Results (`2026-12-18`)
 
-During the unattended overnight run (`04:29:02Z` – `10:44:28Z`, **41 patrols**) against [`edwin98-tech/express-generator-typescript`](https://github.com/edwin98-tech/express-generator-typescript), NyxGate tracked **18 total tasks** (`4 + 6 + 8 = 18`):
+During the unattended overnight run (`04:29:02Z` – `10:44:28Z`, **41 patrols**) against [`edwin98-tech/express-generator-typescript`](https://github.com/edwin98-tech/express-generator-typescript) (**MIT License**), NyxGate tracked **18 total tasks** (`4 + 6 + 8 = 18`):
 
 | Outcome | Count | Breakdown |
 |---|---|---|
@@ -49,6 +49,19 @@ During the unattended overnight run (`04:29:02Z` – `10:44:28Z`, **41 patrols**
 | [#2](https://github.com/edwin98-tech/express-generator-typescript/pull/2) | Exporting mutable `let` binding, use `const` instead (`lib/template/tests/support/agent.ts`) | `+1 / -2` (1 file) |
 | [#3](https://github.com/edwin98-tech/express-generator-typescript/pull/3) | Associate a valid label to this input field (`lib/template/src/views/users.html`) | `+1 / -0` (1 file) |
 | [#4](https://github.com/edwin98-tech/express-generator-typescript/pull/4) | Add unit tests for `onInit` script | `+87 / -0` (1 file) |
+
+### Multi-Agent Handoff Trace & Morning Report
+Excerpt from [`runs/night-shift-2026-12-18.log`](runs/night-shift-2026-12-18.log) showing `[scout]` → `[fixer]` (Tirion) → `[gatekeeper]` (local checks + Draft PR + SonarCloud PR Quality Gate) → `[briefer]`:
+```text
+[2026-12-18T04:29:03.290Z] [INFO] [scout] Patrol #1: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 18 new tasks.
+[2026-12-18T04:29:04.236Z] [INFO] [fixer] Created branch nightshift/sonar-aake4mxri-hsflpbifug for sonar-AaKE4mxRi-HSfLpbiFUg
+[2026-12-18T04:29:04.238Z] [INFO] [fixer] Invoking tirion --prompt for sonar-AaKE4mxRi-HSfLpbiFUg in .targets/express-generator-typescript (attempt 1)
+[2026-12-18T04:30:08.174Z] [INFO] [fixer] Tirion completed sonar-AaKE4mxRi-HSfLpbiFUg in 64s
+[2026-12-18T04:30:24.854Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for sonar-AaKE4mxRi-HSfLpbiFUg
+[2026-12-18T04:30:31.900Z] [INFO] [gatekeeper] Opened Draft PR #1 (https://github.com/edwin98-tech/express-generator-typescript/pull/1) for sonar-AaKE4mxRi-HSfLpbiFUg
+[2026-12-18T04:30:55.550Z] [INFO] [gatekeeper] PR #1 promoted to Ready for Review (OK).
+```
+Full shift summary and PR links are saved in [`runs/morning-report-2026-12-18.md`](runs/morning-report-2026-12-18.md) and [`runs/morning-report-2026-12-18.html`](runs/morning-report-2026-12-18.html).
 
 ---
 
@@ -89,6 +102,6 @@ npm run report
 ---
 
 ## AI Tools Disclosure
-- **Primary Build & Runtime Coding Agent:** [Tirion](https://www.tirioncode.com/) (`tirion 0.5.0.983`) used both to build project modules and as the headless `--prompt` worker invoked by Omega at runtime.
+- **Primary Build & Runtime Coding Agent:** [Tirion](https://www.tirioncode.com/) (`tirion 0.5.0.983`) used both to build project modules (`src/cli.ts`, `src/orchestrator.ts`, `src/agents.ts`, `src/git.ts`, `src/sonar.ts`, `src/report.ts` — verifiable locally via `tirion sessions list`, e.g. `sess_c16a80a2a9afedd3`, `sess_67f1d35ea66c1f9c`, `sess_f5abf7a6e6b8504a`, `sess_1c1c45cd5f57b1d0`, `sess_e24701280b4a56b4`) and as the headless `--prompt` worker invoked by Omega at runtime.
 - **Agent Orchestration Framework:** [Omega](https://github.com/future-agi/omega) (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`).
 - **Additional Assistant:** Antigravity (Gemini 4 Hydrogen) assisted with architecture review, TypeScript/SonarQube verification, and documentation.
