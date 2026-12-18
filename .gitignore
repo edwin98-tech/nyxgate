@@ -4,5 +4,6 @@ dist/
 .env.local
 .targets/
 state/
+.scannerwork/
 *.log
 !runs/*.log
