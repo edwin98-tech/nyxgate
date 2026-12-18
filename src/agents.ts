@@ -133,6 +133,7 @@ function buildFixerPrompt(task: ShiftTask): string {
 		return [
 			`Task: ${task.title}`,
 			`Target file: ${fileHint}`,
+			`Read ONLY ${fileHint} (do not run repo_map or explore unrelated directories).`,
 			`Add focused unit tests using Node's built-in node:test and node:assert/strict without modifying unrelated files.`,
 			`After editing, run the relevant test command to verify all tests pass.`,
 		].join("\n");
@@ -142,6 +143,7 @@ function buildFixerPrompt(task: ShiftTask): string {
 		`Fix this SonarQube ${task.kind === "SONAR_BUG" ? "bug" : "code smell"}:`,
 		`- File: ${fileHint}${lineHint}`,
 		`- Issue: ${task.title}`,
+		`Read ONLY ${fileHint} (do not run repo_map or explore unrelated directories).`,
 		`Make the minimal safe fix without altering unrelated files, and verify existing tests still pass.`,
 	].join("\n");
 }

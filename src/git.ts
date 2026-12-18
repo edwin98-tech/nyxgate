@@ -12,7 +12,8 @@ export function runCmd(cmd: string, args: string[], cwd: string, timeoutMs = 600
         const result = execFileSync(cmd, args, {
             encoding: "utf8",
             cwd,
-            timeout: timeoutMs
+            timeout: timeoutMs,
+            shell: process.platform === "win32" && (cmd === "npm" || cmd === "npm.cmd")
         });
         return {
             ok: true,
