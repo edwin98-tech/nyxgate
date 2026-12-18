@@ -63,6 +63,12 @@ Excerpt from [`runs/night-shift-2026-12-18.log`](runs/night-shift-2026-12-18.log
 ```
 Full shift summary and PR links are saved in [`runs/morning-report-2026-12-18.md`](runs/morning-report-2026-12-18.md) and [`runs/morning-report-2026-12-18.html`](runs/morning-report-2026-12-18.html).
 
+### Side-by-Side Model Comparison (Run 1 vs Run 2)
+| Run | Local Ollama Model | Duration & Patrols | Outcome & Notes | Artifacts |
+|---|---|---|---|---|
+| **Run 1** | `qwen3.5:4b-q8_0` | `6h 15m` (Patrols #1–#41) | `4 PR_READY`, `6 SONAR_SECURITY_HELD`, `8 NEEDS_HUMAN` | [`night-shift-2026-12-18-qwen3.5-4b.log`](runs/night-shift-2026-12-18-qwen3.5-4b.log), [`morning-report-2026-12-18-qwen3.5-4b.md`](runs/morning-report-2026-12-18-qwen3.5-4b.md) |
+| **Run 2** | `qwen2.5-coder:7b` | `6h 12m` (Patrols #42–#74) | Resumed from state (skipped all `4 PR_READY` & `6` held items; zero repeated finished work); re-tried the `8` remaining tasks (`0` new PRs, all `8` safely refused empty diffs) | [`night-shift-2026-12-18.log`](runs/night-shift-2026-12-18.log), [`morning-report-2026-12-18.md`](runs/morning-report-2026-12-18.md) |
+
 ---
 
 ## Setup & Usage

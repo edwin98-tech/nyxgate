@@ -164,3 +164,105 @@ However, 8 needsHuman tasks remain and zero recoveries were recorded.
 [2026-12-18T11:37:00.137Z] [INFO] [demo-crash] Saved checkpoint to state\demo-crash\shift-state.json with 1 PR_READY and 1 TIRION_RUNNING task.
 [2026-12-18T11:37:00.442Z] [RECOVERY] [demo-crash] Simulated pull-the-plug SIGKILL on worker PID 26924 mid-TIRION_RUNNING.
 [2026-12-18T11:37:00.450Z] [RECOVERY] [demo-crash] Resumed after kill: demo-midflight-task reset TIRION_RUNNING -> BRANCHED; skipped 1 completed PR_READY task(s).
+[2026-12-18T14:15:42.577Z] [INFO] [orchestrator] Starting NyxGate shift for 6.20h on edwin98-tech/express-generator-typescript
+[2026-12-18T14:15:43.092Z] [INFO] [scout] Patrol #42: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T14:15:44.220Z] [INFO] [fixer] Created branch nightshift/sonar-aake4mw8i-hsflpbifuy for sonar-AaKE4mw8i-HSfLpbiFUY
+[2026-12-18T14:15:44.221Z] [INFO] [fixer] Invoking tirion --prompt for sonar-AaKE4mw8i-HSfLpbiFUY in .targets\express-generator-typescript\lib\template (attempt 1)
+[2026-12-18T14:15:57.586Z] [INFO] [fixer] Tirion completed sonar-AaKE4mw8i-HSfLpbiFUY in 13s
+[2026-12-18T14:16:06.918Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for sonar-AaKE4mw8i-HSfLpbiFUY
+[2026-12-18T14:16:08.624Z] [WARN] [gatekeeper] No diff produced for sonar-AaKE4mw8i-HSfLpbiFUY; marked NEEDS_HUMAN.
+[2026-12-18T14:16:09.316Z] [INFO] [scout] Patrol #43: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T14:16:10.312Z] [INFO] [fixer] Created branch nightshift/cov-bin-cli for cov-bin-cli
+[2026-12-18T14:16:10.313Z] [INFO] [fixer] Invoking tirion --prompt for cov-bin-cli in .targets/express-generator-typescript (attempt 1)
+[2026-12-18T14:16:52.624Z] [INFO] [fixer] Tirion completed cov-bin-cli in 42s
+[2026-12-18T14:17:01.191Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for cov-bin-cli
+[2026-12-18T14:17:03.019Z] [WARN] [gatekeeper] No diff produced for cov-bin-cli; marked NEEDS_HUMAN.
+[2026-12-18T14:17:03.473Z] [INFO] [scout] Patrol #44: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T14:17:04.676Z] [INFO] [fixer] Created branch nightshift/cov-lib-generator for cov-lib-generator
+[2026-12-18T14:17:04.677Z] [INFO] [fixer] Invoking tirion --prompt for cov-lib-generator in .targets/express-generator-typescript (attempt 1)
+[2026-12-18T14:17:40.893Z] [INFO] [fixer] Tirion completed cov-lib-generator in 36s
+[2026-12-18T14:17:50.447Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for cov-lib-generator
+[2026-12-18T14:17:52.274Z] [WARN] [gatekeeper] No diff produced for cov-lib-generator; marked NEEDS_HUMAN.
+[2026-12-18T14:17:52.629Z] [INFO] [scout] Patrol #45: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T14:17:53.822Z] [INFO] [fixer] Created branch nightshift/cov-validators for cov-validators
+[2026-12-18T14:17:53.823Z] [INFO] [fixer] Invoking tirion --prompt for cov-validators in .targets\express-generator-typescript\lib\template (attempt 1)
+[2026-12-18T14:18:24.482Z] [INFO] [fixer] Tirion completed cov-validators in 31s
+[2026-12-18T14:18:33.811Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for cov-validators
+[2026-12-18T14:18:35.697Z] [WARN] [gatekeeper] No diff produced for cov-validators; marked NEEDS_HUMAN.
+[2026-12-18T14:18:36.562Z] [INFO] [scout] Patrol #46: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T14:18:37.691Z] [INFO] [fixer] Created branch nightshift/cov-dev-only for cov-dev-only
+[2026-12-18T14:18:37.692Z] [INFO] [fixer] Invoking tirion --prompt for cov-dev-only in .targets\express-generator-typescript\lib\template (attempt 1)
+[2026-12-18T14:19:05.984Z] [INFO] [fixer] Tirion completed cov-dev-only in 28s
+[2026-12-18T14:19:14.594Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for cov-dev-only
+[2026-12-18T14:19:16.330Z] [WARN] [gatekeeper] No diff produced for cov-dev-only; marked NEEDS_HUMAN.
+[2026-12-18T14:19:16.803Z] [INFO] [scout] Patrol #47: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T14:19:17.982Z] [INFO] [fixer] Created branch nightshift/cov-env-constants for cov-env-constants
+[2026-12-18T14:19:17.983Z] [INFO] [fixer] Invoking tirion --prompt for cov-env-constants in .targets\express-generator-typescript\lib\template (attempt 1)
+[2026-12-18T14:19:59.566Z] [INFO] [fixer] Tirion completed cov-env-constants in 42s
+[2026-12-18T14:20:08.133Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for cov-env-constants
+[2026-12-18T14:20:09.867Z] [WARN] [gatekeeper] No diff produced for cov-env-constants; marked NEEDS_HUMAN.
+[2026-12-18T14:20:10.451Z] [INFO] [scout] Patrol #48: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T14:20:11.535Z] [INFO] [fixer] Created branch nightshift/cov-user-module for cov-user-module
+[2026-12-18T14:20:11.536Z] [INFO] [fixer] Invoking tirion --prompt for cov-user-module in .targets\express-generator-typescript\lib\template (attempt 1)
+[2026-12-18T14:20:48.103Z] [INFO] [fixer] Tirion completed cov-user-module in 37s
+[2026-12-18T14:20:56.803Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for cov-user-module
+[2026-12-18T14:20:58.518Z] [WARN] [gatekeeper] No diff produced for cov-user-module; marked NEEDS_HUMAN.
+[2026-12-18T14:20:59.195Z] [INFO] [scout] Patrol #49: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T14:21:00.378Z] [INFO] [fixer] Created branch nightshift/cov-mock-orm for cov-mock-orm
+[2026-12-18T14:21:00.379Z] [INFO] [fixer] Invoking tirion --prompt for cov-mock-orm in .targets\express-generator-typescript\lib\template (attempt 1)
+[2026-12-18T14:21:30.715Z] [INFO] [fixer] Tirion completed cov-mock-orm in 30s
+[2026-12-18T14:21:39.203Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for cov-mock-orm
+[2026-12-18T14:21:40.814Z] [WARN] [gatekeeper] No diff produced for cov-mock-orm; marked NEEDS_HUMAN.
+[2026-12-18T14:21:41.181Z] [INFO] [scout] Patrol #50: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T14:21:41.181Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (366m left in shift).
+[2026-12-18T14:36:48.752Z] [INFO] [scout] Patrol #51: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T14:36:48.752Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (351m left in shift).
+[2026-12-18T14:51:55.405Z] [INFO] [scout] Patrol #52: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T14:51:55.405Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (336m left in shift).
+[2026-12-18T15:07:02.573Z] [INFO] [scout] Patrol #53: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T15:07:02.574Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (321m left in shift).
+[2026-12-18T15:22:09.844Z] [INFO] [scout] Patrol #54: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T15:22:09.844Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (306m left in shift).
+[2026-12-18T15:37:17.523Z] [INFO] [scout] Patrol #55: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T15:37:17.524Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (290m left in shift).
+[2026-12-18T15:52:24.412Z] [INFO] [scout] Patrol #56: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T15:52:24.416Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (275m left in shift).
+[2026-12-18T16:07:32.063Z] [INFO] [scout] Patrol #57: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T16:07:32.063Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (260m left in shift).
+[2026-12-18T16:22:39.350Z] [INFO] [scout] Patrol #58: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T16:22:39.350Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (245m left in shift).
+[2026-12-18T16:37:46.108Z] [INFO] [scout] Patrol #59: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T16:37:46.109Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (230m left in shift).
+[2026-12-18T16:52:53.152Z] [INFO] [scout] Patrol #60: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T16:52:53.152Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (215m left in shift).
+[2026-12-18T17:08:00.133Z] [INFO] [scout] Patrol #61: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T17:08:00.134Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (200m left in shift).
+[2026-12-18T17:23:07.505Z] [INFO] [scout] Patrol #62: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T17:23:07.505Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (185m left in shift).
+[2026-12-18T17:38:14.269Z] [INFO] [scout] Patrol #63: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T17:38:14.269Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (169m left in shift).
+[2026-12-18T17:53:21.110Z] [INFO] [scout] Patrol #64: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T17:53:21.110Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (154m left in shift).
+[2026-12-18T18:08:28.034Z] [INFO] [scout] Patrol #65: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T18:08:28.034Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (139m left in shift).
+[2026-12-18T18:23:35.542Z] [INFO] [scout] Patrol #66: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T18:23:35.542Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (124m left in shift).
+[2026-12-18T18:38:42.565Z] [INFO] [scout] Patrol #67: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T18:38:42.565Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (109m left in shift).
+[2026-12-18T18:53:49.628Z] [INFO] [scout] Patrol #68: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T18:53:49.629Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (94m left in shift).
+[2026-12-18T19:08:56.418Z] [INFO] [scout] Patrol #69: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T19:08:56.419Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (79m left in shift).
+[2026-12-18T19:24:03.115Z] [INFO] [scout] Patrol #70: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T19:24:03.116Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (64m left in shift).
+[2026-12-18T19:39:10.398Z] [INFO] [scout] Patrol #71: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T19:39:10.399Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (49m left in shift).
+[2026-12-18T19:54:17.154Z] [INFO] [scout] Patrol #72: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T19:54:17.154Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (33m left in shift).
+[2026-12-18T20:09:24.321Z] [INFO] [scout] Patrol #73: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T20:09:24.322Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (18m left in shift).
+[2026-12-18T20:24:31.396Z] [INFO] [scout] Patrol #74: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T20:24:31.397Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (3m left in shift).
+[2026-12-18T20:27:54.077Z] [INFO] [briefer] Omega Morning Briefer workflow completed (succeeded).
+[2026-12-18T20:27:54.077Z] [INFO] [orchestrator] Morning summary: Overnight, we conducted 74 patrols and secured 6 positions on hold, with 4 PR-ready officers available. Despite these efforts, 8 areas still require human intervention, and unfortunately, there were no recoveries.
+[2026-12-18T20:27:54.079Z] [INFO] [briefer] Morning Report written to runs\morning-report-2026-12-18.md and runs\morning-report-2026-12-18.html (webhook=false).

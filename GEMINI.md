@@ -99,4 +99,5 @@
 - [x] Verify pull-the-plug crash recovery (`npm run demo:crash` verified) & push `main` for SonarCloud quality gate check
 - [x] Execute Run 1 (`qwen3.5:4b-q8_0`, `6h 15m`, 41 patrols, 4 `PR_READY`, 6 `SONAR_SECURITY_HELD`, 8 `NEEDS_HUMAN`) & archive to `runs/*-qwen3.5-4b.*`
 - [x] Record ≤ 3-min demo video (`C:\Users\EDWIN\Desktop\NyxGate-Demo.mp4`, `2m 28.2s`, `en-US-GuyNeural` neural voiceover)
-- [ ] Execute Run 2 (`qwen2.5-coder:7b`, 8 re-queued tasks staged in `state/shift-state.json`, awaiting user start) & submit on WeMakeDevs before Dec 23, 11:59 PM IST
+- [x] Execute Run 2 (`qwen2.5-coder:7b`, `6h 12m`, Patrols #42–#74, resumed cleanly with 0 repeated `PR_READY` work) & push updated `runs/` + Morning Report
+- [ ] Submit on WeMakeDevs before Dec 23, 11:59 PM IST
