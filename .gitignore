@@ -9,3 +9,4 @@ coverage/
 runs/tirion-results/
 *.log
 !runs/*.log
+.court/

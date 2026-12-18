@@ -32,6 +32,26 @@ QUEUED → BRANCHED → TIRION_RUNNING → TESTS_PASSED → PR_DRAFTED → SONAR
 
 ---
 
+## Verified 6h 15m Night Shift Results (`2026-12-18`)
+
+During the unattended overnight run (`04:29:02Z` – `10:44:28Z`, **41 patrols**) against [`edwin98-tech/express-generator-typescript`](https://github.com/edwin98-tech/express-generator-typescript), NyxGate tracked **18 total tasks** (`4 + 6 + 8 = 18`):
+
+| Outcome | Count | Breakdown |
+|---|---|---|
+| **`PR_READY`** | **4** | `2` Sonar Code Smells, `1` Sonar Bug, `1` Test Coverage — all passed local checks + SonarCloud PR Quality Gate |
+| **`SONAR_SECURITY_HELD`** | **6** | Intentionally held as `NEEDS_HUMAN` (safety rule: never auto-patch security vulnerabilities unattended) |
+| **Other `NEEDS_HUMAN`** | **8** | `1` Sonar Bug + `7` Test Coverage (`6` produced no git diff; `2` hit max retries on `Tirion exited 1`) |
+
+### Pull Requests Promoted to Ready for Review
+| PR | Issue / Task | Diff |
+|---|---|---|
+| [#1](https://github.com/edwin98-tech/express-generator-typescript/pull/1) | Use `[[` instead of `[` for conditional tests (`playground/gen-app.sh`) | `+1 / -1` (1 file) |
+| [#2](https://github.com/edwin98-tech/express-generator-typescript/pull/2) | Exporting mutable `let` binding, use `const` instead (`lib/template/tests/support/agent.ts`) | `+1 / -2` (1 file) |
+| [#3](https://github.com/edwin98-tech/express-generator-typescript/pull/3) | Associate a valid label to this input field (`lib/template/src/views/users.html`) | `+1 / -0` (1 file) |
+| [#4](https://github.com/edwin98-tech/express-generator-typescript/pull/4) | Add unit tests for `onInit` script | `+87 / -0` (1 file) |
+
+---
+
 ## Setup & Usage
 
 ### Prerequisites
