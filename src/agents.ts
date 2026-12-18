@@ -34,11 +34,13 @@ import { runTirionPrompt } from "./tirion-worker.js";
 import { saveStateAtomic, upsertTasks, type ShiftState, type ShiftTask } from "./state.js";
 
 function toBranchSlug(id: string): string {
-	const cleaned = id
-		.replaceAll(/[^a-zA-Z0-9_-]+/g, "-")
-		.replace(/^-+/, "")
-		.replace(/-+$/, "")
-		.toLowerCase();
+	let cleaned = id.replaceAll(/[^a-zA-Z0-9_-]+/g, "-").toLowerCase();
+	while (cleaned.startsWith("-")) {
+		cleaned = cleaned.slice(1);
+	}
+	while (cleaned.endsWith("-")) {
+		cleaned = cleaned.slice(0, -1);
+	}
 	return `nightshift/${cleaned.slice(0, 48)}`;
 }
 

@@ -491,6 +491,27 @@ describe("git helpers, coverage discovery, tirion worker & pull-the-plug demo", 
 		await runGatekeeperAgent(cfg, state, task2, logger);
 		assert.equal(task2.stage, "NEEDS_HUMAN");
 
+		// Test runScoutAgent with mocked SonarCloud issues
+		const origFetch = globalThis.fetch;
+		globalThis.fetch = (async () =>
+			new Response(
+				JSON.stringify({
+					issues: [
+						{ key: "b1", severity: "MAJOR", type: "BUG", component: "proj:src/a.ts", line: 5, message: "bug" },
+						{ key: "v1", severity: "CRITICAL", type: "VULNERABILITY", component: "proj:src/b.ts", message: "vuln" },
+					],
+				}),
+				{ status: 200 }
+			)) as typeof fetch;
+		try {
+			cfg.sonarToken = "tok-123";
+			const scoutRes = await runScoutAgent(cfg, state, logger);
+			assert.equal(scoutRes.held, 1);
+			assert.equal(scoutRes.added >= 2, true);
+		} finally {
+			globalThis.fetch = origFetch;
+		}
+
 		fs.rmSync(tmpDir, { recursive: true, force: true });
 	});
 });
