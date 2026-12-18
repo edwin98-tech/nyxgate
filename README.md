@@ -64,10 +64,14 @@ Excerpt from [`runs/night-shift-2026-12-18.log`](runs/night-shift-2026-12-18.log
 Full shift summary and PR links are saved in [`runs/morning-report-2026-12-18.md`](runs/morning-report-2026-12-18.md) and [`runs/morning-report-2026-12-18.html`](runs/morning-report-2026-12-18.html).
 
 ### Side-by-Side Model Comparison (Run 1 vs Run 2)
+Run 2 intentionally re-queued the `8` non-security `NEEDS_HUMAN` tasks from Run 1 as a controlled model benchmark (`qwen2.5-coder:7b` vs `qwen3.5:4b-q8_0`) on the exact same RTX 4060 (8 GB VRAM) hardware, while keeping the `4 PR_READY` and `6 SONAR_SECURITY_HELD` items untouched. In both runs, `Tirion exited 1` (`cov-bin-cli`, `cov-env-constants` in Run 1) and empty-diff completions occurred on complex multi-file test generation tasks where the local 4B/7B model declined to emit broken edits—and Gatekeeper safely refused to open empty or failing PRs.
+
 | Run | Local Ollama Model | Duration & Patrols | Outcome & Notes | Artifacts |
 |---|---|---|---|---|
-| **Run 1** | `qwen3.5:4b-q8_0` | `6h 15m` (Patrols #1–#41) | `4 PR_READY`, `6 SONAR_SECURITY_HELD`, `8 NEEDS_HUMAN` | [`night-shift-2026-12-18-qwen3.5-4b.log`](runs/night-shift-2026-12-18-qwen3.5-4b.log), [`morning-report-2026-12-18-qwen3.5-4b.md`](runs/morning-report-2026-12-18-qwen3.5-4b.md) |
-| **Run 2** | `qwen2.5-coder:7b` | `6h 12m` (Patrols #42–#74) | Resumed from state (skipped all `4 PR_READY` & `6` held items; zero repeated finished work); re-tried the `8` remaining tasks (`0` new PRs, all `8` safely refused empty diffs) | [`night-shift-2026-12-18.log`](runs/night-shift-2026-12-18.log), [`morning-report-2026-12-18.md`](runs/morning-report-2026-12-18.md) |
+| **Run 1** | `qwen3.5:4b-q8_0` | `6h 15m` (Patrols #1–#41) | `4 PR_READY`, `6 SONAR_SECURITY_HELD`, `8 NEEDS_HUMAN` (`6` empty-diff, `2` `Tirion exited 1`) | [`night-shift-2026-12-18-qwen3.5-4b.log`](runs/night-shift-2026-12-18-qwen3.5-4b.log), [`morning-report-2026-12-18-qwen3.5-4b.md`](runs/morning-report-2026-12-18-qwen3.5-4b.md) |
+| **Run 2** | `qwen2.5-coder:7b` | `6h 12m` (Patrols #42–#74) | Resumed from state (skipped all `4 PR_READY` & `6` held items; zero repeated finished work); benchmarked the `8` re-queued tasks (`0` new PRs, all `8` safely refused empty diffs) | [`night-shift-2026-12-18.log`](runs/night-shift-2026-12-18.log), [`morning-report-2026-12-18.md`](runs/morning-report-2026-12-18.md) |
+
+- **SonarCloud Quality Gate (`nyxgate` `main`):** [SonarCloud Dashboard](https://sonarcloud.io/dashboard?id=edwin98-tech_sonargate-night-crew) — `OK` (`0` open issues, `80.6%` coverage, `0.0%` duplications). Target PRs #1–#4 are promoted only when SonarCloud PR Quality Gate returns `OK`; failed PRs are auto-closed and their branches deleted.
 
 ---
 
@@ -108,6 +112,6 @@ npm run report
 ---
 
 ## AI Tools Disclosure
-- **Primary Build & Runtime Coding Agent:** [Tirion](https://www.tirioncode.com/) (`tirion 0.5.0.983`) used both to build project modules (`src/cli.ts`, `src/orchestrator.ts`, `src/agents.ts`, `src/git.ts`, `src/sonar.ts`, `src/report.ts` — verifiable locally via `tirion sessions list`, e.g. `sess_c16a80a2a9afedd3`, `sess_67f1d35ea66c1f9c`, `sess_f5abf7a6e6b8504a`, `sess_1c1c45cd5f57b1d0`, `sess_e24701280b4a56b4`) and as the headless `--prompt` worker invoked by Omega at runtime.
+- **Primary Build & Runtime Coding Agent:** [Tirion](https://www.tirioncode.com/) (`tirion 0.5.0.983`) used both to build core `src/` modules (`src/cli.ts`, `src/orchestrator.ts`, `src/agents.ts`, `src/git.ts`, `src/sonar.ts`, `src/report.ts` — verifiable locally via `tirion sessions list`, e.g. `sess_c16a80a2a9afedd3` [`cli.ts`], `sess_67f1d35ea66c1f9c` [`orchestrator.ts`], `sess_f5abf7a6e6b8504a` [`agents.ts`], `sess_1c1c45cd5f57b1d0` [`git.ts`], `sess_e24701280b4a56b4` [`sonar.ts`], `sess_404ef80635f77261` [`report.ts`]) and as the headless `--prompt` worker invoked by Omega at runtime.
 - **Agent Orchestration Framework:** [Omega](https://github.com/future-agi/omega) (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`).
-- **Additional Assistant:** Antigravity (Gemini 4 Hydrogen) assisted with architecture review, TypeScript/SonarQube verification, and documentation.
+- **Additional Assistant:** Antigravity (Gemini 4 Hydrogen) assisted with architecture review, `tests/` unit-test & `demo:crash` verification, SonarQube/TypeScript fixes, demo recording automation, and documentation.
