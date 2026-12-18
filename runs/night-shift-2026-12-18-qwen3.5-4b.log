@@ -1,0 +1,166 @@
+[2026-12-18T04:18:09.199Z] [INFO] [scout] Patrol #1: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 18 new tasks.
+[2026-12-18T04:18:10.368Z] [INFO] [fixer] Created branch nightshift/sonar-aake4mxri-hsflpbifug for sonar-AaKE4mxRi-HSfLpbiFUg
+[2026-12-18T04:18:10.369Z] [INFO] [fixer] Invoking tirion --prompt for sonar-AaKE4mxRi-HSfLpbiFUg in .targets/express-generator-typescript (attempt 1)
+[2026-12-18T04:20:13.309Z] [INFO] [fixer] Tirion completed sonar-AaKE4mxRi-HSfLpbiFUg in 123s
+[2026-12-18T04:20:13.385Z] [WARN] [gatekeeper] Checks failed for sonar-AaKE4mxRi-HSfLpbiFUg, retrying: template test failed: 
+[2026-12-18T04:21:52.194Z] [INFO] [scout] Patrol #2: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:21:52.199Z] [INFO] [fixer] Invoking tirion --prompt for sonar-AaKE4mxRi-HSfLpbiFUg in .targets/express-generator-typescript (attempt 2)
+[2026-12-18T04:26:54.188Z] [WARN] [fixer] Task sonar-AaKE4mxRi-HSfLpbiFUg attempt failed (exit 143); reset to BRANCHED for retry.
+[2026-12-18T04:28:11.040Z] [INFO] [briefer] Omega Morning Briefer workflow completed (succeeded).
+[2026-12-18T04:28:11.041Z] [INFO] [orchestrator] Morning summary: This shift yielded 2 patrols and 0 recoveries, with no agents marked as ready. Despite 6 security holds being logged, no items required human intervention.
+[2026-12-18T04:28:11.043Z] [INFO] [briefer] Morning Report written to runs\morning-report-2026-12-18.md and runs\morning-report-2026-12-18.html (webhook=false).
+[2026-12-18T04:29:02.423Z] [INFO] [orchestrator] Starting SonarGate Night Crew shift for 6.20h on edwin98-tech/express-generator-typescript
+[2026-12-18T04:29:03.290Z] [INFO] [scout] Patrol #1: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 18 new tasks.
+[2026-12-18T04:29:04.236Z] [INFO] [fixer] Created branch nightshift/sonar-aake4mxri-hsflpbifug for sonar-AaKE4mxRi-HSfLpbiFUg
+[2026-12-18T04:29:04.238Z] [INFO] [fixer] Invoking tirion --prompt for sonar-AaKE4mxRi-HSfLpbiFUg in .targets/express-generator-typescript (attempt 1)
+[2026-12-18T04:30:08.174Z] [INFO] [fixer] Tirion completed sonar-AaKE4mxRi-HSfLpbiFUg in 64s
+[2026-12-18T04:30:24.854Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for sonar-AaKE4mxRi-HSfLpbiFUg
+[2026-12-18T04:30:31.900Z] [INFO] [gatekeeper] Opened Draft PR #1 (https://github.com/edwin98-tech/express-generator-typescript/pull/1) for sonar-AaKE4mxRi-HSfLpbiFUg
+[2026-12-18T04:30:55.550Z] [INFO] [gatekeeper] PR #1 promoted to Ready for Review (OK).
+[2026-12-18T04:30:55.957Z] [INFO] [scout] Patrol #2: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:30:57.151Z] [INFO] [fixer] Created branch nightshift/sonar-aake4mvmi-hsflpbifux for sonar-AaKE4mvMi-HSfLpbiFUX
+[2026-12-18T04:30:57.153Z] [INFO] [fixer] Invoking tirion --prompt for sonar-AaKE4mvMi-HSfLpbiFUX in .targets\express-generator-typescript\lib\template (attempt 1)
+[2026-12-18T04:33:19.433Z] [WARN] [fixer] Task sonar-AaKE4mvMi-HSfLpbiFUX attempt failed (exit 1); reset to BRANCHED for retry.
+[2026-12-18T04:33:19.829Z] [INFO] [scout] Patrol #3: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:33:19.831Z] [INFO] [fixer] Invoking tirion --prompt for sonar-AaKE4mvMi-HSfLpbiFUX in .targets\express-generator-typescript\lib\template (attempt 2)
+[2026-12-18T04:34:17.765Z] [INFO] [fixer] Tirion completed sonar-AaKE4mvMi-HSfLpbiFUX in 58s
+[2026-12-18T04:34:18.722Z] [WARN] [gatekeeper] Checks failed for sonar-AaKE4mvMi-HSfLpbiFUX, retrying: template test failed: 
+> express-typescript-example@1.0.0 test
+> node --env-file=config/.env.test --test --test-concurrency=1
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+file:///C:/NIGHT_SHIFT/.targets/express-generator-typescript/lib/template/tests/support/agent.ts:12
+
+const agent: TestAgent
+[2026-12-18T04:34:19.633Z] [INFO] [scout] Patrol #4: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:34:19.635Z] [INFO] [fixer] Invoking tirion --prompt for sonar-AaKE4mvMi-HSfLpbiFUX in .targets\express-generator-typescript\lib\template (attempt 3)
+[2026-12-18T04:35:05.807Z] [INFO] [fixer] Tirion completed sonar-AaKE4mvMi-HSfLpbiFUX in 46s
+[2026-12-18T04:35:14.337Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for sonar-AaKE4mvMi-HSfLpbiFUX
+[2026-12-18T04:35:20.131Z] [INFO] [gatekeeper] Opened Draft PR #2 (https://github.com/edwin98-tech/express-generator-typescript/pull/2) for sonar-AaKE4mvMi-HSfLpbiFUX
+[2026-12-18T04:35:54.392Z] [INFO] [gatekeeper] PR #2 promoted to Ready for Review (OK).
+[2026-12-18T04:35:54.734Z] [INFO] [scout] Patrol #5: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:35:55.731Z] [INFO] [fixer] Created branch nightshift/sonar-aake4mw8i-hsflpbifuy for sonar-AaKE4mw8i-HSfLpbiFUY
+[2026-12-18T04:35:55.732Z] [INFO] [fixer] Invoking tirion --prompt for sonar-AaKE4mw8i-HSfLpbiFUY in .targets\express-generator-typescript\lib\template (attempt 1)
+[2026-12-18T04:36:24.980Z] [INFO] [fixer] Tirion completed sonar-AaKE4mw8i-HSfLpbiFUY in 29s
+[2026-12-18T04:36:33.676Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for sonar-AaKE4mw8i-HSfLpbiFUY
+[2026-12-18T04:36:35.340Z] [WARN] [gatekeeper] No diff produced for sonar-AaKE4mw8i-HSfLpbiFUY; marked NEEDS_HUMAN.
+[2026-12-18T04:36:36.061Z] [INFO] [scout] Patrol #6: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:36:37.114Z] [INFO] [fixer] Created branch nightshift/sonar-aake4mw8i-hsflpbifuz for sonar-AaKE4mw8i-HSfLpbiFUZ
+[2026-12-18T04:36:37.115Z] [INFO] [fixer] Invoking tirion --prompt for sonar-AaKE4mw8i-HSfLpbiFUZ in .targets\express-generator-typescript\lib\template (attempt 1)
+[2026-12-18T04:37:05.061Z] [INFO] [fixer] Tirion completed sonar-AaKE4mw8i-HSfLpbiFUZ in 28s
+[2026-12-18T04:37:14.011Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for sonar-AaKE4mw8i-HSfLpbiFUZ
+[2026-12-18T04:37:19.759Z] [INFO] [gatekeeper] Opened Draft PR #3 (https://github.com/edwin98-tech/express-generator-typescript/pull/3) for sonar-AaKE4mw8i-HSfLpbiFUZ
+[2026-12-18T04:37:42.686Z] [INFO] [gatekeeper] PR #3 promoted to Ready for Review (OK).
+[2026-12-18T04:37:43.395Z] [INFO] [scout] Patrol #7: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:37:44.568Z] [INFO] [fixer] Created branch nightshift/cov-bin-cli for cov-bin-cli
+[2026-12-18T04:37:44.569Z] [INFO] [fixer] Invoking tirion --prompt for cov-bin-cli in .targets/express-generator-typescript (attempt 1)
+[2026-12-18T04:39:25.855Z] [WARN] [fixer] Task cov-bin-cli attempt failed (exit 1); reset to BRANCHED for retry.
+[2026-12-18T04:39:26.485Z] [INFO] [scout] Patrol #8: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:39:26.487Z] [INFO] [fixer] Invoking tirion --prompt for cov-bin-cli in .targets/express-generator-typescript (attempt 2)
+[2026-12-18T04:40:20.623Z] [WARN] [fixer] Task cov-bin-cli attempt failed (exit 1); reset to BRANCHED for retry.
+[2026-12-18T04:40:21.015Z] [INFO] [scout] Patrol #9: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:40:21.016Z] [INFO] [fixer] Invoking tirion --prompt for cov-bin-cli in .targets/express-generator-typescript (attempt 3)
+[2026-12-18T04:41:26.689Z] [WARN] [fixer] Task cov-bin-cli exceeded max retries (2); marked NEEDS_HUMAN.
+[2026-12-18T04:41:27.286Z] [INFO] [scout] Patrol #10: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:41:28.263Z] [INFO] [fixer] Created branch nightshift/cov-lib-generator for cov-lib-generator
+[2026-12-18T04:41:28.264Z] [INFO] [fixer] Invoking tirion --prompt for cov-lib-generator in .targets/express-generator-typescript (attempt 1)
+[2026-12-18T04:41:57.615Z] [INFO] [fixer] Tirion completed cov-lib-generator in 29s
+[2026-12-18T04:42:06.369Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for cov-lib-generator
+[2026-12-18T04:42:08.145Z] [WARN] [gatekeeper] No diff produced for cov-lib-generator; marked NEEDS_HUMAN.
+[2026-12-18T04:42:08.612Z] [INFO] [scout] Patrol #11: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:42:09.803Z] [INFO] [fixer] Created branch nightshift/cov-scripts-oninit for cov-scripts-oninit
+[2026-12-18T04:42:09.804Z] [INFO] [fixer] Invoking tirion --prompt for cov-scripts-oninit in .targets/express-generator-typescript (attempt 1)
+[2026-12-18T04:43:44.010Z] [INFO] [fixer] Tirion completed cov-scripts-oninit in 94s
+[2026-12-18T04:43:53.393Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for cov-scripts-oninit
+[2026-12-18T04:43:58.918Z] [INFO] [gatekeeper] Opened Draft PR #4 (https://github.com/edwin98-tech/express-generator-typescript/pull/4) for cov-scripts-oninit
+[2026-12-18T04:44:32.405Z] [INFO] [gatekeeper] PR #4 promoted to Ready for Review (OK).
+[2026-12-18T04:44:32.758Z] [INFO] [scout] Patrol #12: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:44:33.987Z] [INFO] [fixer] Created branch nightshift/cov-validators for cov-validators
+[2026-12-18T04:44:33.988Z] [INFO] [fixer] Invoking tirion --prompt for cov-validators in .targets\express-generator-typescript\lib\template (attempt 1)
+[2026-12-18T04:45:30.917Z] [INFO] [fixer] Tirion completed cov-validators in 57s
+[2026-12-18T04:45:39.637Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for cov-validators
+[2026-12-18T04:45:41.355Z] [WARN] [gatekeeper] No diff produced for cov-validators; marked NEEDS_HUMAN.
+[2026-12-18T04:45:42.534Z] [INFO] [scout] Patrol #13: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:45:43.702Z] [INFO] [fixer] Created branch nightshift/cov-dev-only for cov-dev-only
+[2026-12-18T04:45:43.703Z] [INFO] [fixer] Invoking tirion --prompt for cov-dev-only in .targets\express-generator-typescript\lib\template (attempt 1)
+[2026-12-18T04:46:28.188Z] [INFO] [fixer] Tirion completed cov-dev-only in 44s
+[2026-12-18T04:46:36.896Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for cov-dev-only
+[2026-12-18T04:46:38.722Z] [WARN] [gatekeeper] No diff produced for cov-dev-only; marked NEEDS_HUMAN.
+[2026-12-18T04:46:39.369Z] [INFO] [scout] Patrol #14: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:46:40.457Z] [INFO] [fixer] Created branch nightshift/cov-env-constants for cov-env-constants
+[2026-12-18T04:46:40.458Z] [INFO] [fixer] Invoking tirion --prompt for cov-env-constants in .targets\express-generator-typescript\lib\template (attempt 1)
+[2026-12-18T04:47:56.409Z] [WARN] [fixer] Task cov-env-constants attempt failed (exit 1); reset to BRANCHED for retry.
+[2026-12-18T04:47:57.309Z] [INFO] [scout] Patrol #15: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:47:57.311Z] [INFO] [fixer] Invoking tirion --prompt for cov-env-constants in .targets\express-generator-typescript\lib\template (attempt 2)
+[2026-12-18T04:49:08.257Z] [WARN] [fixer] Task cov-env-constants attempt failed (exit 1); reset to BRANCHED for retry.
+[2026-12-18T04:49:08.673Z] [INFO] [scout] Patrol #16: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:49:08.674Z] [INFO] [fixer] Invoking tirion --prompt for cov-env-constants in .targets\express-generator-typescript\lib\template (attempt 3)
+[2026-12-18T04:51:00.544Z] [WARN] [fixer] Task cov-env-constants exceeded max retries (2); marked NEEDS_HUMAN.
+[2026-12-18T04:51:02.811Z] [INFO] [scout] Patrol #17: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:51:03.788Z] [INFO] [fixer] Created branch nightshift/cov-user-module for cov-user-module
+[2026-12-18T04:51:03.789Z] [INFO] [fixer] Invoking tirion --prompt for cov-user-module in .targets\express-generator-typescript\lib\template (attempt 1)
+[2026-12-18T04:51:47.252Z] [INFO] [fixer] Tirion completed cov-user-module in 43s
+[2026-12-18T04:51:55.973Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for cov-user-module
+[2026-12-18T04:51:57.575Z] [WARN] [gatekeeper] No diff produced for cov-user-module; marked NEEDS_HUMAN.
+[2026-12-18T04:51:58.039Z] [INFO] [scout] Patrol #18: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:51:59.226Z] [INFO] [fixer] Created branch nightshift/cov-mock-orm for cov-mock-orm
+[2026-12-18T04:51:59.227Z] [INFO] [fixer] Invoking tirion --prompt for cov-mock-orm in .targets\express-generator-typescript\lib\template (attempt 1)
+[2026-12-18T04:53:52.334Z] [INFO] [fixer] Tirion completed cov-mock-orm in 113s
+[2026-12-18T04:54:01.060Z] [INFO] [gatekeeper] Local tests/lint/typecheck passed for cov-mock-orm
+[2026-12-18T04:54:02.925Z] [WARN] [gatekeeper] No diff produced for cov-mock-orm; marked NEEDS_HUMAN.
+[2026-12-18T04:54:03.586Z] [INFO] [scout] Patrol #19: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T04:54:03.586Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (347m left in shift).
+[2026-12-18T05:09:10.447Z] [INFO] [scout] Patrol #20: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T05:09:10.450Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (332m left in shift).
+[2026-12-18T05:24:17.310Z] [INFO] [scout] Patrol #21: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T05:24:17.311Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (317m left in shift).
+[2026-12-18T05:39:24.378Z] [INFO] [scout] Patrol #22: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T05:39:24.378Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (302m left in shift).
+[2026-12-18T05:54:31.549Z] [INFO] [scout] Patrol #23: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T05:54:31.549Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (287m left in shift).
+[2026-12-18T06:09:38.414Z] [INFO] [scout] Patrol #24: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T06:09:38.415Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (271m left in shift).
+[2026-12-18T06:24:45.484Z] [INFO] [scout] Patrol #25: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T06:24:45.485Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (256m left in shift).
+[2026-12-18T06:39:51.940Z] [INFO] [scout] Patrol #26: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T06:39:51.941Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (241m left in shift).
+[2026-12-18T06:54:59.112Z] [INFO] [scout] Patrol #27: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T06:54:59.113Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (226m left in shift).
+[2026-12-18T07:10:05.975Z] [INFO] [scout] Patrol #28: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T07:10:05.975Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (211m left in shift).
+[2026-12-18T07:25:12.941Z] [INFO] [scout] Patrol #29: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T07:25:12.942Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (196m left in shift).
+[2026-12-18T07:40:19.602Z] [INFO] [scout] Patrol #30: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T07:40:19.603Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (181m left in shift).
+[2026-12-18T07:55:26.879Z] [INFO] [scout] Patrol #31: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T07:55:26.881Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (166m left in shift).
+[2026-12-18T08:10:34.053Z] [INFO] [scout] Patrol #32: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T08:10:34.055Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (150m left in shift).
+[2026-12-18T08:25:41.323Z] [INFO] [scout] Patrol #33: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T08:25:41.323Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (135m left in shift).
+[2026-12-18T08:40:44.999Z] [INFO] [scout] Patrol #34: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T08:40:44.999Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (120m left in shift).
+[2026-12-18T08:55:51.958Z] [INFO] [scout] Patrol #35: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T08:55:51.958Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (105m left in shift).
+[2026-12-18T09:10:58.400Z] [INFO] [scout] Patrol #36: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T09:10:58.400Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (90m left in shift).
+[2026-12-18T09:26:05.173Z] [INFO] [scout] Patrol #37: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T09:26:05.174Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (75m left in shift).
+[2026-12-18T09:41:11.831Z] [INFO] [scout] Patrol #38: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T09:41:11.832Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (60m left in shift).
+[2026-12-18T09:56:18.257Z] [INFO] [scout] Patrol #39: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T09:56:18.257Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (45m left in shift).
+[2026-12-18T10:11:24.843Z] [INFO] [scout] Patrol #40: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T10:11:24.844Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (30m left in shift).
+[2026-12-18T10:26:31.808Z] [INFO] [scout] Patrol #41: fetched 10 SonarCloud issues (6 held security, 4 auto-fixable); added 0 new tasks.
+[2026-12-18T10:26:31.808Z] [INFO] [orchestrator] Patrol idle; sleeping 15m (15m left in shift).
+[2026-12-18T10:44:28.331Z] [INFO] [briefer] Omega Morning Briefer workflow completed (succeeded).
+[2026-12-18T10:44:28.331Z] [INFO] [orchestrator] Morning summary: We completed 41 patrols and held 6 heldSecurity, with 4 units prReady.
+However, 8 needsHuman tasks remain and zero recoveries were recorded.
+[2026-12-18T10:44:28.333Z] [INFO] [briefer] Morning Report written to runs\morning-report-2026-12-18.md and runs\morning-report-2026-12-18.html (webhook=false).
+[2026-12-18T11:37:00.137Z] [INFO] [demo-crash] Saved checkpoint to state\demo-crash\shift-state.json with 1 PR_READY and 1 TIRION_RUNNING task.
+[2026-12-18T11:37:00.442Z] [RECOVERY] [demo-crash] Simulated pull-the-plug SIGKILL on worker PID 26924 mid-TIRION_RUNNING.
+[2026-12-18T11:37:00.450Z] [RECOVERY] [demo-crash] Resumed after kill: demo-midflight-task reset TIRION_RUNNING -> BRANCHED; skipped 1 completed PR_READY task(s).

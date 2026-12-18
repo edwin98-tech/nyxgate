@@ -9,6 +9,7 @@ export interface TirionRunOptions {
   resultFile?: string;
   outputFile?: string;
   tirionBin?: string;
+  model?: string;
 }
 
 export interface TirionRunResult {
@@ -60,6 +61,7 @@ export async function runTirionPrompt(opts: TirionRunOptions): Promise<TirionRun
     "allow-and-record",
     "--timeout",
     String(opts.timeoutSec),
+    ...(opts.model ? ["--build-base-model", opts.model] : []),
     ...(resultFile ? ["--result-file", resultFile] : []),
     ...(outputFile ? ["-o", outputFile] : []),
     "--prompt",

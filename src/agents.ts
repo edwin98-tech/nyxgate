@@ -130,12 +130,16 @@ function buildFixerPrompt(task: ShiftTask): string {
 	const lineHint = task.line ? ` around line ${task.line}` : "";
 
 	if (task.kind === "TEST_COVERAGE") {
+		const isTemplate = fileHint.startsWith("lib/template/");
+		const testHint = isTemplate
+			? "Create or update a TypeScript test file under tests/ (ending in .test.ts) and run `npm test` inside lib/template."
+			: "Create or update a JavaScript test file under tests/ (ending in .test.js) and run `node --test tests/*.test.js`.";
 		return [
 			`Task: ${task.title}`,
 			`Target file: ${fileHint}`,
 			`Read ONLY ${fileHint} (do not run repo_map or explore unrelated directories).`,
 			`Add focused unit tests using Node's built-in node:test and node:assert/strict without modifying unrelated files.`,
-			`After editing, run the relevant test command to verify all tests pass.`,
+			testHint,
 		].join("\n");
 	}
 
@@ -190,6 +194,7 @@ export async function runFixerAgent(
 		prompt: buildFixerPrompt(task),
 		timeoutSec: config.tirionTimeoutSec,
 		resultFile,
+		model: config.ollamaModel,
 	});
 
 	if (!res.ok) {
